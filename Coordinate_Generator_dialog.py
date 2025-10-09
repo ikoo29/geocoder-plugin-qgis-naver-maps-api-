@@ -47,6 +47,10 @@ class Coordinate_GeneratorDialog(QtWidgets.QDialog, FORM_CLASS):
         # #widgets-and-dialogs-with-auto-connect
         self.setupUi(self)
 
+        # LayerName 콤보박스에 벡터 레이어만 표시되도록 필터 설정
+        from qgis.core import QgsMapLayerProxyModel
+        self.LayerName.setFilters(QgsMapLayerProxyModel.VectorLayer)
+
         self.field_combos = []  # 동적으로 생성되는 콤보박스 리스트
         self.comboBox.currentIndexChanged.connect(self.onCountChanged)
         self.LayerName.currentIndexChanged.connect(self.onLayerChanged)
